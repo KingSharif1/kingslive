@@ -1,10 +1,10 @@
 # ARCHITECTURE.md — KingsLive
 
-> Last updated: 2026-10-08
+> Last updated: 2026-12-17
 
 ## System (one line)
 
-Public portfolio + Sanity blog on kingsharif.com; private CTROOM HQ (auth, Milo, Vault) on `/ctroom`.
+Public portfolio + Sanity blog on kingsharif.com; private CTROOM HQ (auth, Milo, Vault) on `/ctroom`; public trading snapshot on `/trading` (intended host `trading.kingsharif.com`).
 
 ## Surfaces
 
@@ -16,6 +16,7 @@ Public portfolio + Sanity blog on kingsharif.com; private CTROOM HQ (auth, Milo,
 | CTROOM | `/ctroom` | Supabase (`kinglive cms`) + client state in `CtroomDashboard`; views via `lazyViews.tsx` |
 | GitHub hub | `/ctroom` → GitHub | PAT (`GITHUB_TOKEN` / Settings) + optional Vercel Deploy Hooks |
 | Vault | `/vault` + CTROOM vault view | Supabase `vault_transactions` + Teller |
+| Trading desk | `/trading` (rewrite from `trading.*`) | Static snapshot in `lib/trading/public-snapshot.json`. No broker account, no live log. |
 
 ## Blog data flow
 
@@ -50,6 +51,15 @@ Project ↔ post linking:
 - Sanity field `relatedProjectId` (e.g. `hireiq`, `roomba-dashboard`)
 - Portfolio `PortfolioProject.id` + optional `blogSlug`
 - Blog filter: `/blog?project=<id>` · Project row: “Posts about this”
+
+## Trading desk
+
+```
+trading.kingsharif.com/  → middleware rewrites to /trading
+kingsharif.com/trading    → app/trading/page.tsx (same page, no rewrite)
+```
+
+The page is a server-rendered copy of the 2026-12-17 desktop dashboard (strategies, splits, signals, trades, events, reports) plus a Learn section. Backtests and shadow-replay trades are labeled simulated. The brokerage account block was not included. Attaching the hostname is a Vercel project-domain step and is not done in the app.
 
 ## Auth (CTROOM)
 

@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { isTradingHost, tradingPathname } from './lib/trading/host'
 
 const LAST_ACTIVE_COOKIE = 'ctroom_last_active'
 const LAST_ACTIVE_MAX_AGE = 60 * 60 * 5 // 5 hours
@@ -24,6 +25,10 @@ export async function middleware(request: NextRequest) {
   }
   if (parts[0] === 'ctroom' || parts[0] === 'ctr') {
     url.pathname = `/admin${pathname}`
+    return NextResponse.rewrite(url)
+  }
+  if (isTradingHost(hostname, request.headers.get('host'))) {
+    url.pathname = tradingPathname(pathname)
     return NextResponse.rewrite(url)
   }
 

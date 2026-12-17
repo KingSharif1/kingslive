@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## 2026-12-17 — Task TRADE-1: Trading desk snapshot
+What: Public trading page at `/trading`, also rewritten from the `trading` subdomain. It shows the desktop bot snapshot from 2026-12-17 (strategies, splits, simulated replay trades, signals, events, reports) and a Learn section that explains the rules, the metrics, backtest vs shadow vs paper vs live, and the risk limits. Backtests and replay trades are labeled simulated. The page says it is a snapshot because the live log stays on the desktop.
+Files: `app/trading/**`, `lib/trading/public-snapshot.json`, `lib/trading/*`, `middleware.ts`, `ARCHITECTURE.md`, `STATUS.md`, `TASKS.md`, `DECISIONS.md`
+Why: `trading.kingsharif.com` should serve this research log from the portfolio app. The hostname already points at Vercel and currently returns DEPLOYMENT_NOT_FOUND until the domain is added to this project.
+Decisions: Static snapshot in the repo, not a live database. No Alpaca account block. No production domain change in this change.
+Next: Add `trading.kingsharif.com` to the kingslive Vercel project. Do not point it at the Nami project.
+
 ## 2026-10-08 — Task KL-13: Blog comments, replies, likes, views
 What: Visitors leave a name (remembered in the browser) and a comment on a Sanity note. Replies nest one level. Likes are one per visitor cookie and can be removed. Views count once per visitor per 24 hours and skip bots. Writes go through `/api/blog/comments`, `/api/blog/likes`, and `/api/blog/views` with the service role. `post_id` is the Sanity document id. `author_email` is nullable and unused. `is_hidden` hides a row from the public list.
 Files: `app/api/blog/comments/route.ts`, `app/api/blog/likes/route.ts`, `app/api/blog/views/route.ts`, `app/blog/[slug]/Comments.tsx`, `app/blog/[slug]/page.tsx`, `components/BlogLikeButton.tsx`, `components/blog/BlogViewBeacon.tsx`, `lib/blog/*`, `app/globals.css`, `supabase/migrations/20261008_blog_engagement.sql`

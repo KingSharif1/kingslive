@@ -1,6 +1,6 @@
 # STATUS.md — KingsLive
 
-> Last updated: 2026-10-08
+> Last updated: 2026-12-17
 
 ## Snapshot
 
@@ -14,6 +14,7 @@
 | Vault | Partial | Live txs; enrichment/charts still roadmap |
 | Milo | Partial | Non-streaming, limited tools |
 | Docs | Added | + `docs/GITHUB.md` |
+| Trading desk | Added | `/trading` snapshot + Learn. Subdomain rewrite is in middleware. Hostname is not attached on Vercel yet. |
 
 ## Flags / blockers
 
@@ -24,7 +25,7 @@
 
 ## Working on
 
-KL-13 blog comments, replies, likes, and views. Schema is in the repo; it still has to be run on the kingslive Supabase project.
+Trading desk snapshot at `/trading`, ready for `trading.kingsharif.com` once that domain is added to this Vercel project. KL-13 blog engagement SQL may still need to be applied on the kingslive Supabase project.
 
 ## Next
 
