@@ -1,3 +1,9 @@
+## Task TRADE-1 — Public trading snapshot
+Status: DONE
+Scope: `app/trading/**`, `lib/trading/**`, `middleware.ts`. No production domain changes.
+Result: `/trading` renders the 2026-12-17 desktop snapshot (five strategies, in-sample / held-out / full, SPY reference, signals, simulated replay trades, reports) and a Learn section. `trading.*` rewrites to that page. Account equity, cash, buying power, positions, and orders are not in the snapshot.
+Files changed: `app/trading/**`, `lib/trading/**`, `middleware.ts`, `ARCHITECTURE.md`, `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md`
+
 ## Task KL-13 — Blog comments, replies, views, and likes
 Status: DONE
 Scope: `/api/blog/comments`, `/api/blog/likes`, `/api/blog/views`, comment UI, like button, view beacon, `supabase/migrations/20261008_blog_engagement.sql`

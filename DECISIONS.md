@@ -1,5 +1,12 @@
 # DECISIONS.md
 
+## 2026-12-17 — Trading desk is a snapshot page on this app
+- **Context:** `trading.kingsharif.com` should show the desktop trading bot dashboard and teach how to read it. DNS for `*.kingsharif.com` already lands on Vercel, and the hostname is not attached to a deployment (`DEPLOYMENT_NOT_FOUND`). Nami is a different project. The desktop page is local at `127.0.0.1:8788`.
+- **Options:** A second Vercel project for the bot / a live read of the desktop database / a static snapshot inside kingslive, rewritten from the trading subdomain the same way blog and ctroom already rewrite.
+- **Choice:** Static snapshot in kingslive (`/trading`, middleware rewrite for the `trading` host). Learn section uses those logged numbers. The Alpaca account block is omitted. The domain is not added from this change.
+- **Tradeoff:** The public page goes stale until someone replaces `lib/trading/public-snapshot.json`. It cannot show a heartbeat newer than the file.
+- **Revisit if:** The desktop log should publish itself, or the trading host should be a separate deployment.
+
 ## 2026-10-08 — Blog engagement is a name and a cookie, not an account
 - **Context:** Comments were inserted from the browser into `blog_comments` and died on `author_email NOT NULL` and a `post_id` tied to legacy `blog_posts`. Likes incremented on every click. Views incremented from the client with the slug, so a refresh could count twice.
 - **Options:** Magic-link accounts / email on the comment / name remembered in the browser. Client writes vs a service-role route.
